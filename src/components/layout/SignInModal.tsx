@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { GraduationCap, HeartPulse, LogIn, UserPlus, X } from 'lucide-react';
 import { QualificationId } from '../../types/education';
 import { useProgress } from '../../context/ProgressContext';
+import { apiUrl } from '../../utils/api';
 
 interface SignInModalProps {
   open: boolean;
@@ -82,7 +83,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ open, onClose, onSigne
 
       setSubmitting(true);
       try {
-        const res = await fetch('/api/auth/signup', {
+        const res = await fetch(apiUrl('/api/auth/signup'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -153,7 +154,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({ open, onClose, onSigne
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/auth/signin', {
+      const res = await fetch(apiUrl('/api/auth/signin'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier: cleanId, password }),

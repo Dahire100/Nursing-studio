@@ -8,6 +8,7 @@ import {
 import { NURSING_COURSES, getAllNursingLessons, getCourseLessons } from '../data/nursingCourses';
 import { PRACTICE_LABS } from '../data/practiceLabs';
 import { CASE_STUDIES } from '../data/caseStudies';
+import { apiUrl } from '../utils/api';
 
 const STORAGE_KEY = 'sds_nursing_department_progress_v1';
 
@@ -161,7 +162,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (!isSignedIn || !id) return;
 
     const timer = window.setTimeout(() => {
-      fetch(`/api/progress/${encodeURIComponent(id)}`, {
+      fetch(apiUrl(`/api/progress/${encodeURIComponent(id)}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ progress }),
