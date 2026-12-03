@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import dotenv from 'dotenv';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectMongoAtlas, isDbConnected } from './db';
@@ -202,9 +203,9 @@ app.put('/api/progress/:identifier', async (req, res) => {
   }
 });
 
-// Serve built Vite frontend in production
-if (process.env.NODE_ENV === 'production') {
-  const distDir = path.resolve(__dirname, '../dist');
+// Serve built Vite frontend in production when dist/ is present (e.g. Render fullstack deploy)
+const distDir = path.resolve(__dirname, '../dist');
+if (process.env.NODE_ENV === 'production' && fs.existsSync(distDir)) {
   app.use(express.static(distDir));
   app.get('*', (_req, res) => {
     res.sendFile(path.join(distDir, 'index.html'));
