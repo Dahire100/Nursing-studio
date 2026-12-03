@@ -1,0 +1,6 @@
+{
+  "name": "System Design Studio — Nursing Department",
+  "description": "Interactive multi-department learning platform combining System Design Studio with a complete Nursing Education Department featuring 15 courses, 375 structured lessons, 12 clinical simulation labs, 20 patient case studies, 300+ exam questions, drug reference, and interactive anatomy explorer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
