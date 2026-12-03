@@ -20,8 +20,6 @@ import { AnatomyExplorerView } from './components/views/AnatomyExplorerView';
 import { KnowledgeBaseView } from './components/views/KnowledgeBaseView';
 import { BscSyllabusRoadmap, SyllabusProgramTrack } from './components/curriculum/BscSyllabusRoadmap';
 import { CoursesView } from './components/views/CoursesView';
-import { ProgressView } from './components/views/ProgressView';
-import { CertificatesView } from './components/views/CertificatesView';
 import { ProfileView } from './components/views/ProfileView';
 
 const NursingStudioShell: React.FC = () => {
@@ -50,6 +48,9 @@ const NursingStudioShell: React.FC = () => {
 
   const handleSignOut = () => {
     setIsSignedIn(false);
+    if (activeTab === 'profile' || activeTab === 'progress' || activeTab === 'certificates') {
+      setActiveTab('learn');
+    }
     try {
       localStorage.removeItem('ns_signed_in_v1');
     } catch {
@@ -123,11 +124,11 @@ const NursingStudioShell: React.FC = () => {
       case 'knowledge-base':
         return <KnowledgeBaseView />;
       case 'progress':
-        return <ProgressView />;
+        return isSignedIn ? <ProfileView initialTab="progress" /> : <LearnView onOpenLesson={handleOpenLesson} onSelectTab={handleSelectTab} />;
       case 'certificates':
-        return <CertificatesView />;
+        return isSignedIn ? <ProfileView initialTab="certificates" /> : <LearnView onOpenLesson={handleOpenLesson} onSelectTab={handleSelectTab} />;
       case 'profile':
-        return <ProfileView />;
+        return isSignedIn ? <ProfileView initialTab="account" /> : <LearnView onOpenLesson={handleOpenLesson} onSelectTab={handleSelectTab} />;
       default:
         return <LearnView onOpenLesson={handleOpenLesson} onSelectTab={handleSelectTab} />;
     }
@@ -159,6 +160,7 @@ const NursingStudioShell: React.FC = () => {
           activeTab={activeTab}
           activeSyllabusTrack={syllabusTrack}
           activeLessonId={activeLessonId}
+          isSignedIn={isSignedIn}
           onSelectTab={handleSelectTab}
           onSelectLearningPath={handleSelectLearningPath}
           onOpenLesson={handleOpenLesson}

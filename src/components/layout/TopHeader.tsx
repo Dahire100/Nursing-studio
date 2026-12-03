@@ -22,9 +22,6 @@ const TOP_BAR_ITEMS: { id: NursingTabId; label: string }[] = [
   { id: 'exams', label: 'Exam' },
   { id: 'flashcards', label: 'Flashcards' },
   { id: 'cheatsheets', label: 'Cheat Sheets' },
-  { id: 'progress', label: 'Progress' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'profile', label: 'Profile' },
 ];
 
 export const TopHeader: React.FC<TopHeaderProps> = ({

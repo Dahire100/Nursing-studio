@@ -18,6 +18,7 @@ interface NursingSidebarProps {
   activeTab: NursingTabId;
   activeSyllabusTrack?: SyllabusProgramTrack;
   activeLessonId?: string | null;
+  isSignedIn?: boolean;
   onSelectTab: (tab: NursingTabId) => void;
   onSelectLearningPath?: (track: SyllabusProgramTrack) => void;
   onOpenLesson: (lessonId: string) => void;
@@ -49,15 +50,13 @@ const MOBILE_TOP_LINKS: { id: NursingTabId; label: string }[] = [
   { id: 'exams', label: 'Exam' },
   { id: 'flashcards', label: 'Flashcards' },
   { id: 'cheatsheets', label: 'Cheat Sheets' },
-  { id: 'progress', label: 'Progress' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'profile', label: 'Profile' },
 ];
 
 export const NursingSidebar: React.FC<NursingSidebarProps> = ({
   activeTab,
   activeSyllabusTrack = 'BSC',
   activeLessonId = null,
+  isSignedIn = false,
   onSelectTab,
   onSelectLearningPath,
   onOpenLesson,
@@ -281,6 +280,18 @@ export const NursingSidebar: React.FC<NursingSidebarProps> = ({
                 {item.label}
               </button>
             ))}
+            {isSignedIn && (
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectTab('profile');
+                  onCloseMobile();
+                }}
+                className="px-2.5 py-1.5 rounded-md text-left text-xs font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800"
+              >
+                Profile
+              </button>
+            )}
           </div>
         </div>
       </nav>

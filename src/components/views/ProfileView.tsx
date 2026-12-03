@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
-import { Check, Download, Moon, RotateCcw, Sun, Upload, User } from 'lucide-react';
+import { Award, BarChart3, Check, Download, Moon, RotateCcw, Sun, Upload, User } from 'lucide-react';
 import { QUALIFICATION_PATHWAYS } from '../../data/qualifications';
 import { QualificationId } from '../../types/education';
 import { useProgress } from '../../context/ProgressContext';
+import { ProgressView } from './ProgressView';
+import { CertificatesView } from './CertificatesView';
 
-export const ProfileView: React.FC = () => {
+interface ProfileViewProps {
+  initialTab?: 'account' | 'progress' | 'certificates';
+}
+
+export const ProfileView: React.FC<ProfileViewProps> = ({ initialTab = 'account' }) => {
   const {
     progress,
     updateProfile,
@@ -22,6 +28,7 @@ export const ProfileView: React.FC = () => {
   );
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState(progress.profile.dailyGoalMinutes);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [profileTab, setProfileTab] = useState<'account' | 'progress' | 'certificates'>(initialTab);
 
   const [importText, setImportText] = useState('');
   const [importMessage, setImportMessage] = useState<{ ok: boolean; text: string } | null>(null);
@@ -63,6 +70,38 @@ export const ProfileView: React.FC = () => {
   };
 
   return (
+    <div className="space-y-6">
+      {/* Profile Sub-Navigation Tabs: Account, Progress & Certificates */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          {(
+            [
+              ['account', 'Profile & Settings', User],
+              ['progress', 'Progress', BarChart3],
+              ['certificates', 'Certificates', Award],
+            ] as const
+          ).map(([id, label, Icon]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setProfileTab(id)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                profileTab === id
+                  ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {profileTab === 'progress' && <ProgressView />}
+      {profileTab === 'certificates' && <CertificatesView />}
+
+      {profileTab === 'account' && (
     <div className="max-w-4xl space-y-8">
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
@@ -278,6 +317,8 @@ export const ProfileView: React.FC = () => {
           )}
         </div>
       </section>
+    </div>
+      )}
     </div>
   );
 };
