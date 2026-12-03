@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Activity, HeartPulse, Pause, Play, RotateCcw, Stethoscope, Wind } from 'lucide-react';
+import { Activity, ChevronLeft, ChevronRight, HeartPulse, Pause, Play, RotateCcw, Stethoscope, Wind } from 'lucide-react';
 
 export type BodySimFocus = 'cardiac' | 'respiratory' | 'full-body';
 
@@ -16,7 +16,19 @@ export const RealisticBodyPhysiologySim: React.FC<RealisticBodyPhysiologySimProp
   const [focus, setFocus] = useState<BodySimFocus>(initialFocus);
   const [playing, setPlaying] = useState(true);
   const [clinicalState, setClinicalState] = useState<'healthy' | 'acute' | 'treated'>('healthy');
-  const [selectedPart, setSelectedPart] = useState<'heart' | 'lungs' | 'coronary' | 'brain'>('heart');
+  const [selectedPart, setSelectedPart] = useState<'heart' | 'lungs' | 'coronary' | 'brain'>(
+    initialFocus === 'respiratory' ? 'lungs' : 'heart'
+  );
+  const [guidedStep, setGuidedStep] = useState<number>(0);
+
+  const stepStates: ('healthy' | 'acute' | 'treated')[] = ['healthy', 'acute', 'treated'];
+  const applyStep = (idx: number) => {
+    const clamped = Math.max(0, Math.min(2, idx));
+    setGuidedStep(clamped);
+    setClinicalState(stepStates[clamped]);
+    setCustomHr(null);
+    setCustomRr(null);
+  };
   const [customHr, setCustomHr] = useState<number | null>(null);
   const [customRr, setCustomRr] = useState<number | null>(null);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
@@ -675,11 +687,7 @@ export const RealisticBodyPhysiologySim: React.FC<RealisticBodyPhysiologySimProp
               </span>
               <button
                 type="button"
-                onClick={() => {
-                  setClinicalState('healthy');
-                  setCustomHr(null);
-                  setCustomRr(null);
-                }}
+                onClick={() => applyStep(0)}
                 aria-label="Reset physiology"
                 className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               >
@@ -692,6 +700,54 @@ export const RealisticBodyPhysiologySim: React.FC<RealisticBodyPhysiologySimProp
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
               {organFindings[selectedPart].clinical}
             </p>
+          </div>
+
+          {/* Structure Pin Buttons (1–4) + Guided Next Step Controls */}
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['heart', '1. Heart'],
+                ['coronary', '2. Coronary'],
+                ['lungs', '3. Lungs & Airway'],
+                ['brain', '4. Brain'],
+              ] as const
+            ).map(([partId, label]) => (
+              <button
+                key={partId}
+                type="button"
+                onClick={() => setSelectedPart(partId)}
+                className={`px-2 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+                  selectedPart === partId
+                    ? 'bg-teal-700 border-teal-500 text-white'
+                    : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-teal-500'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+            <button
+              type="button"
+              disabled={guidedStep === 0}
+              onClick={() => applyStep(guidedStep - 1)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-semibold border border-slate-700 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              Previous Step
+            </button>
+            <span className="text-[11px] font-mono text-teal-300">
+              Step {guidedStep + 1}/3 · {clinicalState === 'healthy' ? 'Baseline' : clinicalState === 'acute' ? 'Acute' : 'Treated'}
+            </span>
+            <button
+              type="button"
+              onClick={() => applyStep(guidedStep < 2 ? guidedStep + 1 : 0)}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-semibold bg-teal-600 hover:bg-teal-500 text-white"
+            >
+              {guidedStep < 2 ? 'Next Step' : 'Restart'}
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </div>

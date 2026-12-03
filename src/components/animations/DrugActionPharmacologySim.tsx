@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, Pause, Pill, Play, Syringe } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Pause, Pill, Play, Syringe } from 'lucide-react';
 
 export type DrugMechanismId = 'insulin' | 'salbutamol' | 'metoprolol' | 'ceftriaxone' | 'furosemide';
 
@@ -100,6 +100,21 @@ export const DrugActionPharmacologySim: React.FC<DrugActionPharmacologySimProps>
   const [doseLevel, setDoseLevel] = useState<number>(68);
   const [playing, setPlaying] = useState<boolean>(true);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
+  const [guidedStep, setGuidedStep] = useState<number>(1);
+
+  const drugSteps = [
+    { label: '1. Before Medicine', active: false, dose: 0 },
+    { label: '2. Receptor Binding', active: true, dose: 50 },
+    { label: '3. Therapeutic Target', active: true, dose: 72 },
+    { label: '4. Supratherapeutic Watch', active: true, dose: 90 },
+  ];
+
+  const applyDrugStep = (idx: number) => {
+    const clamped = Math.max(0, Math.min(drugSteps.length - 1, idx));
+    setGuidedStep(clamped);
+    setAdministered(drugSteps[clamped].active);
+    setDoseLevel(drugSteps[clamped].dose);
+  };
 
   const spec = DRUG_MECHANISMS[drugId];
   const effectiveActive = administered && doseLevel >= 20;
@@ -435,6 +450,41 @@ export const DrugActionPharmacologySim: React.FC<DrugActionPharmacologySimProps>
             </p>
             <p className="text-amber-950 dark:text-amber-100 leading-relaxed">{spec.nursingAlert}</p>
           </div>
+        </div>
+
+        {/* Bottom Guided Step Controls */}
+        <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <button
+            type="button"
+            disabled={guidedStep === 0}
+            onClick={() => applyDrugStep(guidedStep - 1)}
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-semibold border border-slate-700 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            Previous Step
+          </button>
+          <div className="flex flex-wrap gap-1">
+            {drugSteps.map((st, idx) => (
+              <button
+                key={st.label}
+                type="button"
+                onClick={() => applyDrugStep(idx)}
+                className={`px-2 py-1 rounded-md text-[11px] font-semibold ${
+                  guidedStep === idx ? 'bg-teal-700 text-white' : 'bg-slate-800 text-slate-300'
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => applyDrugStep(guidedStep < drugSteps.length - 1 ? guidedStep + 1 : 0)}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-semibold bg-teal-600 hover:bg-teal-500 text-white"
+          >
+            {guidedStep < drugSteps.length - 1 ? 'Next Step' : 'Restart'}
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </div>

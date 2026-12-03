@@ -1,0 +1,596 @@
+[
+  {
+    "id": "TC001",
+    "title": "Open the main dashboard shell",
+    "description": "An unauthenticated visitor can open the app shell and see the core dashboard layout with learning paths and anatomy content.",
+    "category": "Interactive 3D Anatomy & Clinical Animations Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the main dashboard shell is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the learning path sidebar and anatomy dashboard are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Register a new student account and unlock profile areas",
+    "description": "An unauthenticated visitor can create a student account and then access the profile-related sections that were previously locked.",
+    "category": "Sign Up & Sign In with Profile Gating",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the sign-in flow"
+      },
+      {
+        "type": "action",
+        "description": "Switch to account creation"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the full name field with a valid name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or ID field with a valid email or student ID"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the confirm password field with the same valid password"
+      },
+      {
+        "type": "action",
+        "description": "Select a nursing program"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the profile-related options become available"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the profile area can be opened"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Sign in and access account sections",
+    "description": "A signed-out visitor can sign in with existing credentials and then access profile, progress, and certificates sections.",
+    "category": "Sign Up & Sign In with Profile Gating",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the sign-in flow"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or ID field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the profile area"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the progress section"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the certificates section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the account sections are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify profile-related navigation is unlocked"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Browse the B.Sc syllabus and open a guided lesson",
+    "description": "A nursing student can select the B.Sc learning path, expand a subject, open a lesson, and step through the lesson sequence.",
+    "category": "B.Sc & Diploma Syllabus and Subjects/Lessons Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Select the B.Sc Nursing learning path"
+      },
+      {
+        "type": "action",
+        "description": "Expand a subject in the lessons tree"
+      },
+      {
+        "type": "action",
+        "description": "Open a lesson"
+      },
+      {
+        "type": "action",
+        "description": "Advance through the guided lesson steps"
+      },
+      {
+        "type": "action",
+        "description": "Advance through the guided lesson steps again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify guided lesson content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the lesson sequence remains open"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Explore joint dissection controls",
+    "description": "A user can switch to the joint dissection simulation and inspect anatomical changes using the guided interaction controls.",
+    "category": "Interactive 3D Anatomy & Clinical Animations Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the joint dissection simulation"
+      },
+      {
+        "type": "action",
+        "description": "Drag the joint canvas"
+      },
+      {
+        "type": "action",
+        "description": "Adjust the skin-to-bone layer slider"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify anatomical changes are displayed in the guided panel"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Open learning labs from the top bar and complete a guided interaction",
+    "description": "This verifies that a user can open Learning Labs from the top bar, interact with the lab content, and complete the prompted selection or response flow.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Learning Labs from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Interact with the clinical lab content"
+      },
+      {
+        "type": "action",
+        "description": "Submit the prompted response or selection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the lab activity completes successfully"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Browse case studies and submit a case answer",
+    "description": "This verifies that a user can open Case Studies, move through a patient scenario, and submit an answer within the case flow.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Case Studies from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Browse the available patient scenarios"
+      },
+      {
+        "type": "action",
+        "description": "Proceed through a case study"
+      },
+      {
+        "type": "action",
+        "description": "Submit a case answer"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the case study result is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Step through the heart and coronary simulation",
+    "description": "A user can open the heart simulation and advance through the guided sequence to inspect highlighted structures.",
+    "category": "Interactive 3D Anatomy & Clinical Animations Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the heart simulation"
+      },
+      {
+        "type": "action",
+        "description": "Advance to the next guided step"
+      },
+      {
+        "type": "action",
+        "description": "Advance to the next guided step again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify highlighted heart structures and clinical guidance are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Complete a practice question set and review the result",
+    "description": "This verifies that a user can open Practice from the top bar, answer questions, submit responses, and review the outcome.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Practice from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Answer the practice questions"
+      },
+      {
+        "type": "action",
+        "description": "Submit the responses"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the practice result is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Inspect lung and airway pins",
+    "description": "A user can open the lung simulation and use the numbered pins to inspect structures while moving through the guided sequence.",
+    "category": "Interactive 3D Anatomy & Clinical Animations Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the lung simulation"
+      },
+      {
+        "type": "action",
+        "description": "Click a numbered pin"
+      },
+      {
+        "type": "action",
+        "description": "Continue to the next guided step"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify lung and airway structure details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Complete an exam and review the submitted content",
+    "description": "This verifies that a user can open Exam from the top bar, answer the exam questions, submit them, and view the exam content after submission.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Exam from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Answer the exam questions"
+      },
+      {
+        "type": "action",
+        "description": "Submit the exam responses"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the exam content or result is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Inspect anatomy structures in the anatomy explorer",
+    "description": "This verifies that a user can open Anatomy Explorer from the top bar and inspect structures in the 3D visualizer.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Anatomy Explorer from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Interact with the 3D anatomical visualizer"
+      },
+      {
+        "type": "action",
+        "description": "Inspect a displayed structure"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify anatomical structure details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Open drug reference and review medication details",
+    "description": "This verifies that a user can open Drug Reference from the top bar and access medication information through browsing or search.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Drug Reference from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Search or browse for a medication"
+      },
+      {
+        "type": "action",
+        "description": "Open the medication details"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify drug reference details are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "Review receptor action guidance",
+    "description": "A user can switch to the drug receptor action simulation and move backward and forward through the explanation steps.",
+    "category": "Interactive 3D Anatomy & Clinical Animations Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the drug receptor action simulation"
+      },
+      {
+        "type": "action",
+        "description": "Move to the next step"
+      },
+      {
+        "type": "action",
+        "description": "Move to the previous step"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify receptor interaction guidance is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC015",
+    "title": "Follow IV drip rate guidance",
+    "description": "A user can open the IV drip rate simulation and use the step controls to review dosage and drip-rate guidance.",
+    "category": "Interactive 3D Anatomy & Clinical Animations Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the IV drip rate simulation"
+      },
+      {
+        "type": "action",
+        "description": "Advance through the guided steps"
+      },
+      {
+        "type": "action",
+        "description": "Advance through the guided steps again"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dosage and drip-rate guidance is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC016",
+    "title": "Review flashcards and move through the card set",
+    "description": "This verifies that a user can open Flashcards from the top bar and advance through the available cards.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Flashcards from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Review the current flashcard"
+      },
+      {
+        "type": "action",
+        "description": "Move to the next flashcard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify multiple flashcards are available"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC017",
+    "title": "Review cheat sheets and move through reference content",
+    "description": "This verifies that a user can open Cheat Sheets from the top bar and browse the available study notes or reference content.",
+    "category": "Top Bar Clinical Tools",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open Cheat Sheets from the top bar"
+      },
+      {
+        "type": "action",
+        "description": "Review the study notes"
+      },
+      {
+        "type": "action",
+        "description": "Move through the available reference content"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify cheat sheet reference content is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC018",
+    "title": "Show validation when passwords do not match during registration",
+    "description": "A visitor sees password validation feedback when creating an account with mismatched passwords.",
+    "category": "Sign Up & Sign In with Profile Gating",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Open the sign-in flow"
+      },
+      {
+        "type": "action",
+        "description": "Switch to account creation"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the full name field with a valid name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email or ID field with a valid email or student ID"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the confirm password field with a different valid password"
+      },
+      {
+        "type": "action",
+        "description": "Select a nursing program"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password validation error is visible"
+      }
+    ],
+    "priority": "Low"
+  }
+]

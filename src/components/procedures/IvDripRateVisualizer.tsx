@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, Droplets, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Droplets, Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import { Stage3DWrapper } from '../animations/Stage3DWrapper';
 
 type IvSiteState = 'patent' | 'infiltration' | 'phlebitis';
@@ -472,6 +472,42 @@ export const IvDripRateVisualizer: React.FC = () => {
               </button>
             </div>
           )}
+
+          {/* Bottom Guided Step Controls */}
+          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <button
+              type="button"
+              disabled={siteState === 'patent'}
+              onClick={() => setSiteState(siteState === 'phlebitis' ? 'infiltration' : 'patent')}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-semibold border border-slate-700 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              Previous Step
+            </button>
+            <span className="text-[11px] font-mono text-teal-300">
+              {siteState === 'patent'
+                ? 'Step 1/3 · Patent Flow'
+                : siteState === 'infiltration'
+                ? 'Step 2/3 · Infiltration Alert'
+                : 'Step 3/3 · Phlebitis Alert'}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setSiteState(
+                  siteState === 'patent'
+                    ? 'infiltration'
+                    : siteState === 'infiltration'
+                    ? 'phlebitis'
+                    : 'patent'
+                )
+              }
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-semibold bg-teal-600 hover:bg-teal-500 text-white"
+            >
+              {siteState === 'phlebitis' ? 'Restart' : 'Next Step'}
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
